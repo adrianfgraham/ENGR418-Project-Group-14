@@ -133,9 +133,21 @@ Each script has a configuration block at the top.
 The following image is a test image ran on `MODELTEST.py` with a model trained on 100 epochs. The label shows the classification of sign, as well as the confidence (1.00 being the maximum, anything sign with a confidence of below 0.35 is ommited by setting a minimum confience threshhold in the `MODELTEST.py` file.
 
 <img width="1350" height="793" alt="image" src="https://github.com/user-attachments/assets/b3b7b58b-24b8-41bc-b9ff-682cee24d8e7" />
+
+## Useful Plots and Experimental Results
+
+<img width="3000" height="2250" alt="confusion_matrix_normalized" src="https://github.com/user-attachments/assets/f2421e5e-5b2b-4b41-bb4a-1d2112f4c4ba" />
+
+<img width="2250" height="1500" alt="BoxP_curve" src="https://github.com/user-attachments/assets/10ceb32c-9b69-40b5-8464-f2cce9c404eb" />
+
+<img width="2250" height="1500" alt="BoxF1_curve" src="https://github.com/user-attachments/assets/964c9245-42e5-434f-9d3f-2409a78ae37c" />
+
  
 ## Known Limitations
  
 - The model only knows the four classes it was trained on. Signs outside the training data may be missed or misclassified, although the model is good at ignoring background clutter. For signs within the data set, the accuracy of detection for the images ir relatively hgih, but does not work for all types of signs, or signs from different countries than those of the data set.
 - Sign categories are broad, so the model tells you the *type* of sign, not the specific sign (for example, it does not distinguish one warning sign from another, just that they are warnign signs).
 - Accuracy depends heavily on dataset size and training length. Use more epochs for final results.
+- The data is does not have significant variety, as wanring sings have over 400 data points, and the remaining three ctegories only have under 200 data points each, as seen in the histogram below.
+<img width="246" height="265" alt="image" src="https://github.com/user-attachments/assets/ca8c269b-dcd1-4128-b057-f64e8ea6e188" />
+

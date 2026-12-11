@@ -11,7 +11,7 @@ The data set for the street signs is too large to upload on github, please downl
 To run this project, firtsly download all the files in this repository as well as the data set on the link above, and organize them into a file structure like below:
 ```
 TrafficSignDetection/
-├── DATEPREP.py        # Splits the dataset and builds the YOLO config
+├── DATAPREP.py        # Splits the dataset and builds the YOLO config
 ├── MODELTRAIN.py      # Trains the YOLOv8 model
 ├── MODELTEST.py       # Runs the trained model on an image you provide
 ├── README.md
@@ -85,7 +85,7 @@ All coordinates are normalized to the range 0 to 1 (relative to image width/heig
 | 2        | Signal Sign  |    These signs indicate to go forwards, left, right, keep left/right, roundabouts, etc. |
 | 3        | Other Sign   |    These signs indicate no entry, stop signs, priority roads, etc. |
  
-`DATEPREP.py` stops with an error if any image is missing its label file.
+`DATAPREP.py` stops with an error if any image is missing its label file.
 
 ## Usage
  
@@ -94,7 +94,7 @@ Run the scripts in order from the project folder with the virtual environment ac
 ### 1. Prepare the data
  
 ```
-python DATEPREP.py
+python DATAPREP.py
 ```
  
 Shuffles the images, splits them 80% train / 20% validation, copies them into `ModelData/`, and writes `ModelData/data.yaml`. Any existing `ModelData/` folder is deleted and rebuilt, so rerunning it is safe.
@@ -121,8 +121,8 @@ Each script has a configuration block at the top.
  
 | Script        | Setting                | Default                | Purpose |
 |---------------|------------------------|------------------------|---------|
-| DATEPREP.py   | `TRAIN_RATIO`          | `0.80`                 | Fraction of images used for training |
-| DATEPREP.py   | `RANDOM_SEED`          | `20261118`             | Seed for the shuffle (keeps the split reproducible) |
+| DATAPREP.py   | `TRAIN_RATIO`          | `0.80`                 | Fraction of images used for training |
+| DATAPREP.py   | `RANDOM_SEED`          | `20261118`             | Seed for the shuffle (keeps the split reproducible) |
 | MODELTRAIN.py | `EPOCHS`               | `10`                   | Number of training passes over the data (kept low for testing purposed, higher is better for final models) |
 | MODELTRAIN.py | `IMAGE_SIZE`           | `640`                  | Training image size in pixels |
 | MODELTRAIN.py | `BATCH_SIZE`           | `16`                   | Images per batch (lower this if you run out of GPU memory) |

@@ -4,7 +4,7 @@ For the ENGR 418 Project, our group decided to do street sign analysis for self 
 This project uses a YOLOv8 based model for image detection, which finds traffic signs in images and classifies them under one of four parameters; Warning, Danger, Signal, and Other.
 The scripts contained in this GitHub do all the data splitting, model training, validation, and as well as a testing script in which a user can input an image and the street signs can get classified.
 
-The following data set was used and partially modified by hand to ensure the quality of the data: https://www.kaggle.com/datasets/valentynsichkar/traffic-signs-dataset-in-yolo-format
+The following data set was used and partially modified by hand, including but not limited to removal of data point which did not have a corresponding text file, and duplicate files, to ensure the quality of the data: https://www.kaggle.com/datasets/valentynsichkar/traffic-signs-dataset-in-yolo-format . This is the orginal data set, but the modified version used for our training is below:
 
 The data set for the street signs is too large to upload on github, please download the data set from the following google drive link: https://drive.google.com/drive/folders/1Ud1pJ8naxNgxLxjxOhU6J9hXAhJNOcCh?usp=sharing
 
@@ -48,7 +48,16 @@ py -3.12 -m venv .venv
 pip install ultralytics opencv-python
 ```
 
-**3. Add the dataset**
+**3. Check GPU availability**
+ 
+```
+python -c "import torch; print(torch.cuda.is_available())"
+```
+ 
+- `True`: your GPU is set up correctly.
+- `False`: PyTorch cannot see a CUDA GPU. Update your GPU drivers, or default to the CPU, which will cause significantly slower training.
+
+**4. Add the dataset**
  
 Place your images and label files together in a folder named `DataSet/` next to the scripts (reference the file structure above).
 
@@ -114,7 +123,7 @@ Each script has a configuration block at the top.
 |---------------|------------------------|------------------------|---------|
 | DATEPREP.py   | `TRAIN_RATIO`          | `0.80`                 | Fraction of images used for training |
 | DATEPREP.py   | `RANDOM_SEED`          | `20261118`             | Seed for the shuffle (keeps the split reproducible) |
-| MODELTRAIN.py | `EPOCHS`               | `10`                   | Number of training passes over the data (kept low for |
+| MODELTRAIN.py | `EPOCHS`               | `10`                   | Number of training passes over the data (kept low for testing purposed, higher is better for final models) |
 | MODELTRAIN.py | `IMAGE_SIZE`           | `640`                  | Training image size in pixels |
 | MODELTRAIN.py | `BATCH_SIZE`           | `16`                   | Images per batch (lower this if you run out of GPU memory) |
 | MODELTRAIN.py | `RUN_NAME`             | `TrafficSignTraining`  | Output folder name |
@@ -136,6 +145,8 @@ The following image is a test image ran on `MODELTEST.py` with a model trained o
 
 ## Useful Plots and Experimental Results
 
+The following plots were generated from a 100 epoch model that was trained by our group.
+
 <img width="3000" height="2250" alt="confusion_matrix_normalized" src="https://github.com/user-attachments/assets/f2421e5e-5b2b-4b41-bb4a-1d2112f4c4ba" />
 
 <img width="2250" height="1500" alt="BoxP_curve" src="https://github.com/user-attachments/assets/10ceb32c-9b69-40b5-8464-f2cce9c404eb" />
@@ -147,9 +158,9 @@ The following image is a test image ran on `MODELTEST.py` with a model trained o
  
 ## Known Limitations
  
-- The model only knows the four classes it was trained on. Signs outside the training data may be missed or misclassified, although the model is good at ignoring background clutter. For signs within the data set, the accuracy of detection for the images ir relatively hgih, but does not work for all types of signs, or signs from different countries than those of the data set.
+- The model only knows the four classes it was trained on. Signs outside the training data may be missed or misclassified, although the model is good at ignoring background clutter above a 0.35 threshold. For signs within the data set, the accuracy of detection for the images ir relatively hgih, but does not work for all types of signs, or signs from different countries than those of the data set.
 - Sign categories are broad, so the model tells you the *type* of sign, not the specific sign (for example, it does not distinguish one warning sign from another, just that they are warnign signs).
 - Accuracy depends heavily on dataset size and training length. Use more epochs for final results.
-- The data is does not have significant variety, as wanring sings have over 400 data points, and the remaining three ctegories only have under 200 data points each, as seen in the histogram below.
+- The data is does not have significant balance, as wanring sings have over 400 data points, and the remaining three ctegories only have about 130-200 data points each, as seen in the histogram below.
 <img width="246" height="265" alt="image" src="https://github.com/user-attachments/assets/ca8c269b-dcd1-4128-b057-f64e8ea6e188" />
 

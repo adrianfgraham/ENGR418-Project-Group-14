@@ -7,6 +7,7 @@ The scripts contained in this GitHub do all the data splitting, model training, 
 The following data set was used and partially modified by hand to ensure the quality of the data: https://www.kaggle.com/datasets/valentynsichkar/traffic-signs-dataset-in-yolo-format
 
 The data set for the street signs is too large to upload on github, please download the data set from the following google drive link: https://drive.google.com/drive/folders/1Ud1pJ8naxNgxLxjxOhU6J9hXAhJNOcCh?usp=sharing
+
 To run this project, firtsly download all the files in this repository as well as the data set on the link above, and organize them into a file structure like below:
 ```
 TrafficSignDetection/

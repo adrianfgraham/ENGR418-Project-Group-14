@@ -13,7 +13,7 @@ TrafficSignDetection/
 ├── MODELTRAIN.py      # Trains the YOLOv8 model
 ├── MODELTEST.py       # Runs the trained model on an image you provide
 ├── README.md
-├── DataSet/           # Your raw data (you provide this)
+├── DataSet/           # Data set
 │   ├── 00001.jpg
 │   ├── 00001.txt
 │   └── ...

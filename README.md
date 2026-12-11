@@ -6,7 +6,8 @@ The scripts contained in this GitHub do all the data splitting, model training, 
 
 The following data set was used and partially modified by hand to ensure the quality of the data: https://www.kaggle.com/datasets/valentynsichkar/traffic-signs-dataset-in-yolo-format
 
-To run this project, firtsly download all the files in this repository, and organize them into a file structure like below:
+The data set for the street signs is too large to upload on github, please download the data set from the following google drive link: https://drive.google.com/drive/folders/1Ud1pJ8naxNgxLxjxOhU6J9hXAhJNOcCh?usp=sharing
+To run this project, firtsly download all the files in this repository as well as the data set on the link above, and organize them into a file structure like below:
 ```
 TrafficSignDetection/
 ├── DATEPREP.py        # Splits the dataset and builds the YOLO config
@@ -125,6 +126,12 @@ Each script has a configuration block at the top.
 - `runs/detect/TrafficSignTraining/weights/best.pt`: the best checkpoint by validation performance. This is the file `MODELTEST.py` loads.
 - `runs/detect/TrafficSignTraining/weights/last.pt`: the checkpoint from the final epoch.
 - `runs/detect/TrafficSignTraining/`: also contains training curves, a confusion matrix, and `results.csv` with per-epoch metrics.
+
+## Example Image Detection
+
+The following image is a test image ran on `MODELTEST.py` with a model trained on 100 epochs. The label shows the classification of sign, as well as the confidence (1.00 being the maximum, anything sign with a confidence of below 0.35 is ommited by setting a minimum confience threshhold in the `MODELTEST.py` file.
+
+<img width="1350" height="793" alt="image" src="https://github.com/user-attachments/assets/b3b7b58b-24b8-41bc-b9ff-682cee24d8e7" />
  
 ## Known Limitations
  

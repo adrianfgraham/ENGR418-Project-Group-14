@@ -67,12 +67,12 @@ DataSet/00001.txt
  
 All coordinates are normalized to the range 0 to 1 (relative to image width/height).
  
-| Class ID | Name         |
-|----------|--------------|
-| 0        | Warning Sign |    These signs indicate speed limit signs, no overtaking, no trucks, no traffic both ways, etc.
-| 1        | Danger Sign  |    These signs indicate bends, slippery road conditions, road narrows, construction, etc.
-| 2        | Signal Sign  |    These signs indicate to go forwards, left, right, keep left/right, roundabouts, etc.
-| 3        | Other Sign   |    These signs indicate no entry, stop signs, priority roads, etc.
+| Class ID | Name         | Purpose |
+|----------|--------------|---------|
+| 0        | Warning Sign |    These signs indicate speed limit signs, no overtaking, no trucks, no traffic both ways, etc. |
+| 1        | Danger Sign  |    These signs indicate bends, slippery road conditions, road narrows, construction, etc. |
+| 2        | Signal Sign  |    These signs indicate to go forwards, left, right, keep left/right, roundabouts, etc. |
+| 3        | Other Sign   |    These signs indicate no entry, stop signs, priority roads, etc. |
  
 `DATEPREP.py` stops with an error if any image is missing its label file.
 
